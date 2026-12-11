@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportAI - Customer Support</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <span>SupportAI</span>
+            </div>
+
+            <button class="new-chat-btn" onclick="newChat()">
+                + New Conversation
+            </button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-heading">YOUR SUPPORT</p>
+                <div class="sidebar-link active">💬 AI Assistant</div>
+                <div class="sidebar-link">📦 Order Support</div>
+                <div class="sidebar-link">↩️ Refund Support</div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="status-indicator"></div>
+                <span>AI Assistant Online</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>AI Customer Support</h2>
+                    <p>We're here to help you, anytime.</p>
+                </div>
+                <div class="online-badge">● Online</div>
+            </header>
+
+            <section class="chat-area" id="chatArea">
+
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">✦</div>
+                    <h1>How can I help you today?</h1>
+                    <p>Ask me anything about your orders, refunds or account.</p>
+
+                    <div class="suggestions">
+                        <button onclick="sendSuggestion('Check my order ORD101')">
+                            📦 Check my order
+                        </button>
+
+                        <button onclick="sendSuggestion('What is my refund status for ORD101?')">
+                            ↩️ Check refund status
+                        </button>
+
+                        <button onclick="sendSuggestion('I need help with my order')">
+                            💬 Contact support
+                        </button>
+                    </div>
+                </div>
+
+                <div id="messages"></div>
+
+            </section>
+
+            <footer class="chat-footer">
+                <div class="input-container">
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Type your message here..."
+                        autocomplete="off"
+                    >
+
+                    <button id="sendBtn" onclick="sendMessage()">
+                        Send ↑
+                    </button>
+                </div>
+
+                <p class="footer-note">
+                    SupportAI can make mistakes. Please verify important information.
+                </p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
